@@ -1,0 +1,10 @@
+{
+  "projectId": "smart-system-attendance",
+  "appId": "1:729230702049:web:3d6440c50f314671648ea0",
+  "apiKey": "AIzaSyAcJq0lSQj1xbw-NG8C2xHNfkpLOEQJmHw",
+  "authDomain": "smart-system-attendance.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "smart-system-attendance.firebasestorage.app",
+  "messagingSenderId": "729230702049",
+  "measurementId": ""
+}

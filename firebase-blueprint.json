@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "lecturer", "admin", "superadmin"] },
+        "faculty": { "type": "string" },
+        "department": { "type": "string" },
+        "matricNo": { "type": "string" },
+        "deviceBinding": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "University course details.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "lecturerId": { "type": "string" },
+        "faculty": { "type": "string" },
+        "department": { "type": "string" }
+      },
+      "required": ["code", "title", "lecturerId"]
+    },
+    "Session": {
+      "title": "Attendance Session",
+      "description": "A live attendance session for a course.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "lecturerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "currentQrHash": { "type": "string" },
+        "qrGenerationTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "lecturerId", "status"]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Proof of attendance for a student in a session.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "lecturerId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["approved", "flagged", "rejected"] },
+        "confidenceScore": { "type": "number" },
+        "deviceFingerprint": { "type": "string" },
+        "signals": {
+          "type": "object",
+          "properties": {
+            "ble": { "type": "boolean" },
+            "wifi": { "type": "boolean" },
+            "rssi": { "type": "number" },
+            "gps": { "type": "object" }
+          }
+        }
+      },
+      "required": ["studentId", "sessionId", "status", "timestamp"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Security-focused append-only log of system events.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "action": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "details": { "type": "string" },
+        "ip": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] }
+      },
+      "required": ["actorId", "action", "timestamp"]
+    },
+    "LecturerInvite": {
+      "title": "Lecturer Invitation",
+      "description": "Whitelisted email address authorized to hold the Lecturer role.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "invitedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "claimed"] }
+      },
+      "required": ["email", "invitedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles. Primary resource for RBAC."
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course information catalog."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Active and past attendance sessions."
+    },
+    "/attendance/{recordId}": {
+      "schema": "AttendanceRecord",
+      "description": "Individual attendance entries."
+    },
+    "/logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Immutable security logs."
+    },
+    "/admins/{userId}": {
+      "schema": { "type": "object", "properties": { "role": { "type": "string" } } },
+      "description": "Root security lookup for Admin/SuperAdmin status."
+    },
+    "/lecturer_invites/{inviteId}": {
+      "schema": "LecturerInvite",
+      "description": "Whitelisted emails for lecturer accounts."
+    }
+  }
+}

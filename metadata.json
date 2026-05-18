@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel Attend",
+  "description": "Secure University Attendance Platform with rolling QR codes, BLE/WiFi verification, and multi-level RBAC for Nigerian universities.",
+  "requestFramePermissions": ["camera", "bluetooth"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
